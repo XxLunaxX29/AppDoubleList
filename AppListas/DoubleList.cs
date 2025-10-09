@@ -130,14 +130,14 @@ namespace AppDoubleList
         
         public int Count()
         {
-            int count = 0;
+            int i = 0;
             Node? h = head;
             while (h!=null)
             {
-                count++;
+                i++;
                 h = h.Next;
             }
-            return count;
+            return i;
         }
 
         public string Show()
@@ -152,9 +152,9 @@ namespace AppDoubleList
             while (h != null)
             {
               datas += $"Node [{i}] and: " +  h  + Environment.NewLine;
-                i++;
-                h = h.Next;
-               
+              h = h.Next;
+              i++;
+
             }
             return datas;
             
@@ -170,7 +170,7 @@ namespace AppDoubleList
             string datas = "";
             do 
             {
-                datas += $"Node [{i}] and " +  l  + Environment.NewLine;
+                datas += $"Node [{i}] " +  l  + Environment.NewLine;
                 l = l.Back;
                 i ++;
                 
@@ -180,7 +180,8 @@ namespace AppDoubleList
 
         public void Clear()
         {
-            Head = null;
+            head = null;
+            lastnode = null;
         }
 
         public override string ToString()

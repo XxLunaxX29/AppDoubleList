@@ -38,7 +38,7 @@ namespace AppDoubleList
 
         public override string ToString()
         {
-            return "Data:" + data;
+            return "Data: " + data;
         }
     }
 }

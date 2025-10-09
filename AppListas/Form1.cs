@@ -57,6 +57,12 @@ namespace AppDoubleList
 
         }
 
+        private void btnCount_Click(object sender, EventArgs e)
+        {
+            int i = MyList.Count();
+            MessageBox.Show($"The list countain {i} elements ");
+        }
+
         private void btnShow_Click(object sender, EventArgs e)
         {
             string datas = MyList.Show();
@@ -67,12 +73,6 @@ namespace AppDoubleList
         {
             string datas = MyList.ReverseShow();
             MessageBox.Show(datas, "List Countain");
-        }
-
-        private void btnCount_Click(object sender, EventArgs e)
-        {
-            int count = MyList.Count();
-            MessageBox.Show($"The list countain {count} elements ");
         }
 
         private void btnClear_Click(object sender, EventArgs e)
