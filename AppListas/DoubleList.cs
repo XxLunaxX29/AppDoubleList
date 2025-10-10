@@ -24,6 +24,7 @@ namespace AppDoubleList
         public DoubleList()
         {
             this.head = null;
+            this.lastnode = null;
         }
 
         public void Add(Node n)
