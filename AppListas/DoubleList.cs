@@ -9,22 +9,17 @@ namespace AppDoubleList
     internal class DoubleList
     {
         private Node? head;
-        private Node? lastnode;
+
        
         public Node? Head
         {
             get { return head; }
             set { head = value; }
         }
-        public Node? LastNode
-        {
-            get { return lastnode; }
-            set { lastnode = value; }
-        }
+      
         public DoubleList()
         {
             this.head = null;
-            this.lastnode = null;
         }
 
         public void Add(Node n)
@@ -60,7 +55,6 @@ namespace AppDoubleList
             }
          h.Next = n;
          n.Back = h;
-         lastnode = n;
         }
         public void Remove(int data)
         {
@@ -166,23 +160,31 @@ namespace AppDoubleList
             {
                 return "Empty List";
             }
-            Node? l = lastnode;
+            Node? h = head;
+            Node? last = null;
             int i = 0;
             string datas = "";
-            do 
+            while (h != null)
             {
-                datas += $"Node [{i}] " +  l  + Environment.NewLine;
-                l = l.Back;
-                i ++;
-                
-            } while (l != null);
+                last = h;
+                h = h.Next;
+                i++;
+            }
+            h = last;
+            i--;
+            while (h != null)
+            {
+                datas += $"Node [{i}] {h} " + Environment.NewLine;
+                h = h.Back;
+                i--;
+            }
+
             return datas;
         }
 
         public void Clear()
         {
             head = null;
-            lastnode = null;
         }
 
         public override string ToString()
