@@ -9,8 +9,6 @@ namespace AppDoubleList
     internal class DoubleList
     {
         private Node? head;
-
-       
         public Node? Head
         {
             get { return head; }
@@ -83,7 +81,8 @@ namespace AppDoubleList
                 }
                 if (h.Next.Data == data)
                 {
-                    h.Next = h.Next.Next;  
+                    h.Next = h.Next.Next; 
+                    h.Next.Back= h;
                     return;
                 }
                 h = h.Next;
@@ -178,7 +177,7 @@ namespace AppDoubleList
                 h = h.Back;
                 i--;
             }
-
+            
             return datas;
         }
 
